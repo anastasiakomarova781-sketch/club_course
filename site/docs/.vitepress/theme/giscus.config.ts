@@ -4,5 +4,5 @@ export default {
   repo: 'anastasiakomarova781-sketch/club_course',
   repoId: 'R_kgDOWLwJ4A',
   category: 'Q&A',
-  categoryId: '', // вставьте id категории с https://giscus.app (после установки приложения giscus)
+  categoryId: 'DIC_kwDOWLwJ4M4DM_ZN',
 }
