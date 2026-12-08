@@ -1,0 +1,18 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Сайт: эти файлы собираются скриптом site/scripts/sync.mjs
+site/docs/modules/
+site/docs/templates/
+site/docs/steps/
+site/docs/prompts.md
+site/docs/.vitepress/generated.json
+site/docs/.vitepress/cache/
+site/docs/.vitepress/dist/
+
+# Картинки генерируются кодом
+site/docs/public/img/gen/
+site/docs/start.md

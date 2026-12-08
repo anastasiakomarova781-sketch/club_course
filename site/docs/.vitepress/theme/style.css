@@ -1,0 +1,373 @@
+/* Club V: оформление в духе vulk.dev (тёмный фон, шрифт Geist, стеклянная панель, мягкие карточки) */
+
+:root,
+.dark {
+  --vp-font-family-base: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --vp-font-family-mono: 'Geist Mono Variable', 'GeistMono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --cv-bg: #181818;
+  --cv-panel: #1f1f22;
+  --cv-panel-2: #232327;
+  --cv-line: rgba(255, 255, 255, 0.1);
+  --cv-line-soft: rgba(255, 255, 255, 0.07);
+  --cv-text: #ffffff;
+  --cv-muted: #b8b8b8;
+  --cv-muted-2: #8e8e93;
+  --cv-accent: #1a46d4;
+  --cv-link: #79afff;
+  --cv-glass: rgba(38, 38, 40, 0.72);
+
+  --vp-c-bg: var(--cv-bg);
+  --vp-c-bg-alt: #151515;
+  --vp-c-bg-elv: #212124;
+  --vp-c-bg-soft: var(--cv-panel);
+  --vp-c-text-1: var(--cv-text);
+  --vp-c-text-2: var(--cv-muted);
+  --vp-c-text-3: var(--cv-muted-2);
+  --vp-c-divider: var(--cv-line);
+  --vp-c-gutter: #101010;
+  --vp-c-border: var(--cv-line);
+
+  --vp-c-brand-1: var(--cv-link);
+  --vp-c-brand-2: #9cc4ff;
+  --vp-c-brand-3: var(--cv-accent);
+  --vp-c-brand-soft: rgba(121, 175, 255, 0.14);
+
+  --vp-button-brand-bg: #ffffff;
+  --vp-button-brand-text: #111111;
+  --vp-button-brand-border: #ffffff;
+  --vp-button-brand-hover-bg: #e8e8e8;
+  --vp-button-brand-hover-text: #111111;
+  --vp-button-brand-hover-border: #e8e8e8;
+  --vp-button-brand-active-bg: #d8d8d8;
+  --vp-button-brand-active-text: #111111;
+  --vp-button-brand-active-border: #d8d8d8;
+  --vp-button-alt-bg: rgba(255, 255, 255, 0.06);
+  --vp-button-alt-text: #ffffff;
+  --vp-button-alt-border: rgba(255, 255, 255, 0.12);
+  --vp-button-alt-hover-bg: rgba(255, 255, 255, 0.12);
+  --vp-button-alt-hover-text: #ffffff;
+  --vp-button-alt-hover-border: rgba(255, 255, 255, 0.18);
+  --vp-button-alt-active-bg: rgba(255, 255, 255, 0.16);
+
+  --vp-home-hero-name-color: var(--cv-link);
+  --vp-home-hero-name-background: none;
+
+  --vp-custom-block-tip-bg: rgba(121, 175, 255, 0.07);
+  --vp-custom-block-tip-border: rgba(121, 175, 255, 0.35);
+  --vp-custom-block-tip-text: var(--cv-muted);
+  --vp-custom-block-info-bg: rgba(255, 255, 255, 0.04);
+  --vp-custom-block-info-border: rgba(255, 255, 255, 0.14);
+  --vp-custom-block-info-text: var(--cv-muted);
+  --vp-custom-block-warning-bg: rgba(255, 170, 60, 0.07);
+  --vp-custom-block-warning-border: rgba(255, 170, 60, 0.38);
+  --vp-custom-block-warning-text: var(--cv-muted);
+  --vp-custom-block-danger-bg: rgba(255, 90, 100, 0.07);
+  --vp-custom-block-danger-border: rgba(255, 90, 100, 0.4);
+  --vp-custom-block-danger-text: var(--cv-muted);
+  --vp-custom-block-details-bg: rgba(255, 255, 255, 0.04);
+  --vp-custom-block-details-border: rgba(255, 255, 255, 0.12);
+
+  --vp-code-block-bg: #131315;
+  --vp-code-block-divider-color: var(--cv-line);
+  --vp-code-line-highlight-color: rgba(255, 255, 255, 0.05);
+  --vp-code-copy-code-bg: rgba(255, 255, 255, 0.08);
+  --vp-code-copy-code-hover-bg: rgba(255, 255, 255, 0.14);
+  --vp-code-tab-bg: #131315;
+  --vp-code-tab-divider: var(--cv-line);
+  --vp-c-default-soft: rgba(255, 255, 255, 0.06);
+  --vp-code-bg: rgba(255, 255, 255, 0.06);
+  --vp-code-color: #ffffff;
+
+  --vp-nav-height: 76px;
+}
+
+html { color-scheme: dark; }
+body { background: var(--cv-bg); letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; }
+
+/* ---------- верхняя панель: плавающая «стеклянная» таблетка ---------- */
+.VPNav { background: transparent !important; pointer-events: none; }
+.VPNavBar { background: transparent !important; padding: 0 !important; height: var(--vp-nav-height); pointer-events: none; }
+.VPNavBar .wrapper { padding: 0 16px; }
+.VPNavBar > .wrapper > .container {
+  margin: 12px auto 0;
+  max-width: 1180px !important;
+  height: 52px;
+  padding: 0 8px 0 18px;
+  border-radius: 18px;
+  border: 1px solid var(--cv-line-soft);
+  background: var(--cv-glass);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  pointer-events: auto;
+  align-items: center;
+}
+.VPNavBar .title { position: static; padding: 0; width: auto; border-bottom: none; background: transparent; height: 52px; }
+.VPNavBar .title .title { height: auto; }
+.VPNavBar.has-sidebar .title { background: transparent; border-bottom: none; padding-left: 0; padding-right: 8px; width: auto; }
+.VPNavBar .divider { display: none; }
+.VPNavBar .content { padding-right: 0; }
+.VPNavBar.has-sidebar .content { position: static; padding-right: 0; padding-left: 0; }
+.VPNavBar .content-body { background: transparent !important; }
+.VPNavBarTitle .title { font-weight: 800; font-size: 17px; letter-spacing: -0.03em; }
+.VPNavBarMenu { align-items: center; }
+.VPNavBarMenuLink { display: flex; align-items: center; height: 34px; line-height: 34px; padding: 0 12px; font-size: 13.5px; font-weight: 500; color: var(--cv-muted) !important; border-radius: 10px; }
+.VPNavBarMenuLink:hover, .VPNavBarMenuLink.active { color: #fff !important; background: rgba(255, 255, 255, 0.07); }
+.VPNavBarSearch .DocSearch-Button, .VPNavBarSearch .VPNavBarSearchButton {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--cv-line-soft);
+  border-radius: 12px;
+}
+.VPNavBarTitle { height: 52px; display: flex; align-items: center; border-bottom: none !important; }
+.VPNavBarTitle .title { height: 52px !important; padding: 0 !important; display: flex; align-items: center; border: none !important; }
+.VPNavBar .VPNavBarHamburger { display: none; }
+@media (max-width: 767px) {
+  .VPNavBar .VPNavBarHamburger { height: 52px !important; width: 44px !important; margin-top: 0 !important; border-radius: 12px; display: flex; align-items: center; justify-content: center; align-self: center; position: relative; top: 0 !important; }
+}
+.VPNavBar .VPNavBarSearch button { height: 36px !important; margin: auto 0; }
+.VPNavBarSearch { display: flex; align-items: center; height: 52px; }
+.VPNavBarAppearance, .VPNavBarExtra { height: 52px; }
+.VPNavBar .content-body { height: 52px; }
+.VPNavBar .content { height: 52px; align-items: center; }
+.VPLocalNav { top: var(--vp-nav-height) !important; }
+.VPNavScreen { background: rgba(24, 24, 24, 0.97) !important; backdrop-filter: blur(24px); pointer-events: auto; }
+.VPLocalNav { background: rgba(24, 24, 24, 0.85) !important; backdrop-filter: blur(20px); border-bottom: 1px solid var(--cv-line-soft) !important; }
+
+/* ---------- боковое меню ---------- */
+.VPSidebar { background: transparent !important; }
+@media (min-width: 960px) {
+  .VPSidebar { padding-top: calc(var(--vp-nav-height) + 18px) !important; }
+}
+.VPSidebar .curtain { display: none; }
+.VPSidebar .group { border-top: none !important; padding-top: 6px !important; }
+.VPSidebarItem .text { font-size: 14px; font-weight: 450; }
+.VPSidebarItem.level-0 > .item > .text { font-weight: 650; color: #fff; font-size: 14px; letter-spacing: -0.01em; }
+.VPSidebarItem.level-1 .link,
+.VPSidebarItem.level-2 .link { border-radius: 10px; padding: 3px 10px; margin: 1px 0; border-left: none !important; }
+.VPSidebarItem .link > .text { color: var(--cv-muted); }
+.VPSidebarItem .link:hover > .text { color: #fff; }
+.VPSidebarItem.is-active > .item > .link { background: rgba(255, 255, 255, 0.09); }
+.VPSidebarItem.is-active > .item > .link > .text { color: #fff; }
+.VPSidebarItem .indicator { display: none; }
+
+/* ---------- правая колонка «На этой странице» ---------- */
+.VPDocAsideOutline .content { border-left: none !important; padding-left: 0 !important; }
+.VPDocAsideOutline .outline-marker { display: none; }
+.VPDocAsideOutline .outline-title { font-size: 13px; font-weight: 650; color: #fff; padding-left: 12px; margin-bottom: 6px; }
+.VPDocAsideOutline .outline-link { font-size: 13px; line-height: 1.4; padding: 6px 12px; border-radius: 10px; color: var(--cv-muted); }
+.VPDocAsideOutline .outline-link:hover { color: #fff; }
+.VPDocAsideOutline .outline-link.active { color: #fff; background: rgba(255, 255, 255, 0.09); }
+
+/* ---------- текст страницы ---------- */
+.VPDoc .container { max-width: 1180px; }
+.vp-doc { font-size: 16px; }
+.vp-doc h1 { font-size: 40px; line-height: 1.12; font-weight: 700; letter-spacing: -0.035em; color: #fff; margin-bottom: 20px; }
+.vp-doc h2 {
+  margin: 44px 0 14px;
+  padding-top: 0;
+  border-top: none;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: #fff;
+}
+.vp-doc h3 { margin: 34px 0 10px; font-size: 20px; font-weight: 550; letter-spacing: -0.02em; color: #fff; }
+.vp-doc h4 { color: #fff; letter-spacing: -0.01em; }
+.vp-doc p, .vp-doc li { color: var(--cv-muted); line-height: 1.7; }
+.vp-doc strong { color: #fff; font-weight: 650; }
+.vp-doc a { color: var(--cv-link); text-decoration: none; font-weight: 500; }
+.vp-doc a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.vp-doc li + li { margin-top: 6px; }
+.vp-doc hr { border-top: 1px solid var(--cv-line-soft); }
+.vp-doc img { border-radius: 14px; border: 1px solid var(--cv-line-soft); }
+
+/* встроенный код: «таблетка» с тонкой рамкой */
+.vp-doc :not(pre, h1, h2, h3, h4, h5, h6) > code {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 0.86em;
+  font-weight: 500;
+  color: #fff;
+}
+.vp-doc a > code { color: var(--cv-link); }
+.vp-doc div[class*='language-'] {
+  border-radius: 14px;
+  border: 1px solid var(--cv-line);
+  background: var(--vp-code-block-bg);
+  margin: 20px 0;
+}
+
+/* таблицы: лёгкие, с мелкими серыми заголовками */
+.vp-doc table { border-collapse: collapse; margin: 22px 0; font-size: 14px; }
+.vp-doc tr, .vp-doc tr:nth-child(2n) { background: transparent; border-top: none; }
+.vp-doc th {
+  background: transparent;
+  color: var(--cv-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0 14px 10px 0;
+  border: none;
+  border-bottom: 1px solid var(--cv-line);
+  white-space: nowrap;
+}
+.vp-doc td { padding: 12px 14px 12px 0; border: none; border-bottom: 1px solid var(--cv-line-soft); color: #d4d4d4; vertical-align: top; line-height: 1.55; }
+.vp-doc tr:last-child td { border-bottom: none; }
+.vp-doc td strong { color: #fff; }
+
+/* врезки */
+.vp-doc .custom-block {
+  border-radius: 14px;
+  padding: 16px 20px 6px;
+  border-width: 1px;
+  margin: 24px 0;
+}
+.vp-doc .custom-block .custom-block-title { font-weight: 650; color: #fff; letter-spacing: -0.01em; }
+.vp-doc .custom-block.details { border-radius: 14px; }
+.vp-doc blockquote { border-left: none; border: 1px solid rgba(121, 175, 255, 0.35); background: rgba(121, 175, 255, 0.07); border-radius: 14px; padding: 12px 20px; }
+
+/* вкладки с кодом */
+.vp-code-group .tabs { border-radius: 14px 14px 0 0; }
+.vp-code-group { border-radius: 14px; border: 1px solid var(--cv-line); overflow: hidden; margin: 20px 0; }
+.vp-code-group div[class*='language-'] { border: none; border-radius: 0; margin: 0; }
+
+/* ---------- блоки с промптами ---------- */
+.vp-doc div.language-prompt {
+  border: 1px solid rgba(121, 175, 255, 0.4);
+  border-radius: 16px;
+  background: #16181d;
+  overflow: hidden;
+  box-shadow: 0 0 0 4px rgba(121, 175, 255, 0.05);
+}
+.vp-doc div.language-prompt > span.lang { display: none; }
+.vp-doc div.language-prompt pre { margin: 0; background: transparent !important; }
+.vp-doc div.language-prompt pre code {
+  display: block;
+  width: 100%;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  padding: 16px 20px;
+  font-size: 0.92em;
+  line-height: 1.7;
+  color: #e4e4e7;
+}
+.prompt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px 10px 20px;
+  background: rgba(121, 175, 255, 0.09);
+  border-bottom: 1px solid rgba(121, 175, 255, 0.2);
+}
+.prompt-label { font-weight: 650; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--cv-link); }
+.prompt-copy {
+  cursor: pointer;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 650;
+  font-family: inherit;
+  color: #111;
+  background: #fff;
+  transition: transform 0.1s ease, background 0.16s ease;
+}
+.prompt-copy:hover { background: #e8e8e8; }
+.prompt-copy:active { transform: scale(0.965); }
+.prompt-copy.done { background: #34d27b; color: #05220f; }
+.vp-doc div.language-prompt .prompt-bar ~ button.copy { display: none; }
+
+/* ---------- главная страница ---------- */
+.VPHome { padding-top: 12px; }
+.VPHero { padding-top: calc(var(--vp-nav-height) + 56px) !important; }
+.VPHome { padding-top: 0 !important; }
+.VPHero .container { flex-direction: column; text-align: center; }
+.VPHero .main { max-width: 860px !important; margin: 0 auto; text-align: center !important; width: 100%; }
+.VPHero .name, .VPHero .text, .VPHero .tagline { margin-left: auto !important; margin-right: auto !important; text-align: center !important; max-width: none !important; width: 100%; }
+.VPHero .name { font-size: 15px !important; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4 !important; }
+.VPHero .name .clip { color: var(--cv-link) !important; -webkit-text-fill-color: var(--cv-link); background: none !important; }
+.VPHero .text { font-size: 56px !important; line-height: 1.06 !important; font-weight: 700; letter-spacing: -0.045em; color: #fff; max-width: none !important; margin-top: 10px; }
+.VPHero .tagline { color: var(--cv-muted); font-size: 18px !important; line-height: 1.6; max-width: 640px !important; margin-top: 18px; }
+.VPHero .actions { justify-content: center; gap: 10px; margin: 30px -6px 0; flex-wrap: wrap; }
+.VPHero .action { padding: 0; }
+.VPButton { border-radius: 999px !important; font-weight: 600; letter-spacing: -0.01em; }
+.VPButton.medium { padding: 0 20px; height: 42px; line-height: 40px; font-size: 14px; }
+.VPButton.alt { backdrop-filter: blur(14px); }
+@media (max-width: 640px) {
+  .VPHero .text { font-size: 36px !important; }
+  .vp-doc h1 { font-size: 30px; }
+  .VPNavBar > .wrapper > .container { padding-left: 12px; }
+}
+
+/* переключение страниц «Назад» и «Дальше» */
+.VPDocFooter .pager-link { border-radius: 14px; border: 1px solid var(--cv-line); background: transparent; transition: background 0.16s ease, border-color 0.16s ease; }
+.VPDocFooter .pager-link:hover { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.2); }
+.VPDocFooter .title { color: #fff; font-weight: 600; }
+.VPDocFooter .desc { color: var(--cv-muted-2); }
+
+/* поиск */
+.DocSearch-Modal, .VPLocalSearchBox .shell { border-radius: 18px; }
+
+/* текст на главной: узкая читаемая колонка по центру */
+.VPHome .vp-doc { max-width: 880px; margin: 0 auto; padding: 24px 24px 80px; }
+.VPHome .vp-doc > div { max-width: 100%; }
+
+/* список модулей на главной: как таблица сравнения на vulk.dev (мелкая, плотная, белые названия, тонкие линии) */
+.VPHome .vp-doc table { display: table; width: 100%; margin: 18px 0 8px; font-size: 14px; border-collapse: collapse; }
+.VPHome .vp-doc th { font-size: 11.5px; letter-spacing: 0.06em; color: var(--cv-muted-2); padding: 0 18px 12px 0; border-bottom: 1px solid var(--cv-line); }
+.VPHome .vp-doc td { padding: 11px 18px 11px 0; color: var(--cv-muted); border-bottom: 1px solid var(--cv-line-soft); vertical-align: middle; line-height: 1.4; }
+.VPHome .vp-doc td:first-child, .VPHome .vp-doc th:first-child { width: 44px; white-space: nowrap; }
+.VPHome .vp-doc tr:last-child td { border-bottom: none; }
+.VPHome .vp-doc td a { color: #fff; text-decoration: none; font-weight: 600; transition: color 0.14s ease; }
+.VPHome .vp-doc td a:hover { color: var(--cv-link); }
+.VPHome .vp-doc td:nth-child(2) { color: #fff; font-weight: 600; }
+.VPHome .vp-doc td:last-child a { color: var(--cv-muted); font-weight: 500; }
+.VPHome .vp-doc td:last-child a:hover { color: #fff; }
+
+/* страница «Частые вопросы»: аккордеон из карточек */
+.faq-page .vp-doc details.custom-block { margin: 10px 0; padding: 0; border: 1px solid var(--cv-line); background: rgba(255, 255, 255, 0.03); border-radius: 14px; transition: background 0.16s ease, border-color 0.16s ease; }
+.faq-page .vp-doc details.custom-block:hover { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.18); }
+.faq-page .vp-doc details.custom-block[open] { background: rgba(121, 175, 255, 0.06); border-color: rgba(121, 175, 255, 0.35); }
+.faq-page .vp-doc details.custom-block summary { cursor: pointer; padding: 16px 52px 16px 20px; font-size: 16px; font-weight: 600; color: #fff; list-style: none; position: relative; margin: 0; }
+.faq-page .vp-doc details.custom-block summary::-webkit-details-marker { display: none; }
+.faq-page .vp-doc details.custom-block summary::marker { content: ''; }
+.faq-page .vp-doc details.custom-block summary::after { content: '+'; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 22px; font-weight: 400; color: var(--cv-muted-2); transition: transform 0.18s ease; }
+.faq-page .vp-doc details.custom-block[open] summary::after { content: '\2212'; color: var(--cv-link); }
+.faq-page .vp-doc details.custom-block > p { margin: 0; padding: 0 20px 18px; color: var(--cv-muted); line-height: 1.65; }
+
+/* таблица модулей: колонка с описанием и колонка со ссылкой на теорию */
+.VPHome .vp-doc td:nth-child(3) { color: var(--cv-muted); font-weight: 400; font-size: 13.5px; line-height: 1.5; max-width: 340px; }
+.VPHome .vp-doc td:nth-child(2) { white-space: normal; min-width: 190px; }
+.VPHome .vp-doc td:nth-child(4), .VPHome .vp-doc th:nth-child(4) { width: 84px; white-space: nowrap; }
+.VPHome .vp-doc td:nth-child(4) a { color: var(--cv-link); font-weight: 500; }
+.VPHome .vp-doc td:nth-child(4) a:hover { color: #fff; }
+.VPHome .vp-doc td { vertical-align: top; }
+.VPHome .vp-doc td:last-child a { color: var(--cv-link); }
+
+/* колонки «Теория» и «Практика» в таблице модулей */
+.VPHome .vp-doc td:nth-child(5), .VPHome .vp-doc th:nth-child(5) { width: 96px; white-space: nowrap; }
+.VPHome .vp-doc td:nth-child(5) a { color: #fff; font-weight: 600; }
+.VPHome .vp-doc td:nth-child(5) a:hover { color: var(--cv-link); }
+.VPHome .vp-doc td:nth-child(3) { max-width: 300px; }
+
+/* логотип-слово «Club Vibe» */
+.VPNavBarTitle .logo { height: 22px; width: auto; }
+.VPNavBarTitle .title { padding-right: 0; }
+
+/* поиск рядом с логотипом, а не посередине панели */
+.VPNavBar .VPNavBarSearch { flex-grow: 0 !important; justify-content: flex-start; padding-left: 16px !important; }
+.VPNavBar .content-body { flex: 1 1 auto; }
+.VPNavBar .VPNavBarMenu { margin-left: auto; }
+.VPNavBar .content .content-body { justify-content: flex-start; }
+.VPNavBar .title, .VPNavBar.has-sidebar .title, .VPNavBarTitle .title { flex: 0 0 auto !important; width: auto !important; }
+.VPNavBar.has-sidebar .container > .title { position: static !important; padding: 0 8px 0 0 !important; }
+.VPNavBar.has-sidebar .container > .content { padding-left: 0 !important; padding-right: 0 !important; }
+.VPNavBar.has-sidebar .container > .title { height: 52px !important; top: auto !important; display: flex; align-items: center; }
+.VPNavBar.has-sidebar .container > .content .content-body { height: 52px !important; }
