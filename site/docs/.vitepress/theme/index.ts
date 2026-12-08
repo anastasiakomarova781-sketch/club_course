@@ -5,6 +5,7 @@ import '@fontsource-variable/geist/index.css'
 import '@fontsource-variable/geist-mono/index.css'
 import './style.css'
 import MobileModules from './MobileModules.vue'
+import GiscusComments from './GiscusComments.vue'
 
 // Копирование текста: современный способ, затем запасной через скрытое поле.
 async function copyText(text: string) {
@@ -64,7 +65,7 @@ function enhancePrompts() {
 export default {
   extends: DefaultTheme,
   // в главном бургере (узкий экран) показываем список модулей, отдельной кнопки «Меню» нет
-  Layout: () => h(DefaultTheme.Layout, null, { 'nav-screen-content-after': () => h(MobileModules) }),
+  Layout: () => h(DefaultTheme.Layout, null, { 'nav-screen-content-after': () => h(MobileModules), 'doc-after': () => h(GiscusComments) }),
   setup() {
     const route = useRoute()
     onMounted(() => nextTick(enhancePrompts))
