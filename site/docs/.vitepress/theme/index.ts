@@ -1,9 +1,10 @@
 import DefaultTheme from 'vitepress/theme'
-import { nextTick, onMounted, watch } from 'vue'
+import { h, nextTick, onMounted, watch } from 'vue'
 import { useRoute } from 'vitepress'
 import '@fontsource-variable/geist/index.css'
 import '@fontsource-variable/geist-mono/index.css'
 import './style.css'
+import MobileModules from './MobileModules.vue'
 
 // Копирование текста: современный способ, затем запасной через скрытое поле.
 async function copyText(text: string) {
@@ -62,6 +63,8 @@ function enhancePrompts() {
 
 export default {
   extends: DefaultTheme,
+  // в главном бургере (узкий экран) показываем список модулей, отдельной кнопки «Меню» нет
+  Layout: () => h(DefaultTheme.Layout, null, { 'nav-screen-content-after': () => h(MobileModules) }),
   setup() {
     const route = useRoute()
     onMounted(() => nextTick(enhancePrompts))
