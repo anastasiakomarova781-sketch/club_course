@@ -2,129 +2,361 @@
   "0": {
     "why": "Без рабочего места, описания проекта и правил помощник угадывает, что вы хотите. Здесь вы ставите Grok Build и записываете, что строите, чего не строите и по каким правилам работает агент.",
     "skills": [
-      { "name": "grill-me", "repo": "mattpocock/skills", "what": "помощник задаёт вам вопросы по одному и находит дыры в описании проекта" },
-      { "name": "brainstorming", "repo": "obra/superpowers", "what": "обсудить идею и варианты до начала работы, а не после" },
-      { "name": "karpathy-guidelines", "repo": "multica-ai/andrej-karpathy-skills", "what": "базовые правила поведения агента: без лишнего, точечные правки, явные допущения, проверяемые критерии успеха" }
+      {
+        "name": "grill-me",
+        "repo": "mattpocock/skills",
+        "what": "помощник задаёт вам вопросы по одному и находит дыры в описании проекта"
+      },
+      {
+        "name": "brainstorming",
+        "repo": "obra/superpowers",
+        "what": "обсудить идею и варианты до начала работы, а не после"
+      },
+      {
+        "name": "karpathy-guidelines",
+        "repo": "multica-ai/andrej-karpathy-skills",
+        "what": "базовые правила поведения агента: без лишнего, точечные правки, явные допущения, проверяемые критерии успеха"
+      }
     ]
   },
   "1": {
     "why": "Скилы — готовые инструкции, по которым помощник работает так, как вам нужно. Ставим их до ТЗ, чтобы уже на следующем модуле у помощника были проверенные приёмы, а не только общие знания.",
     "skills": [
-      { "name": "skill-creator", "repo": "anthropics/skills", "what": "помогает написать собственный скил, проверить его и улучшить описание, чтобы он срабатывал" },
-      { "name": "writing-skills", "repo": "obra/superpowers", "what": "как создавать и проверять скилы перед использованием" },
-      { "name": "write-check", "repo": "club", "what": "учит агента писать программы-проверки по правилам курса (лежит в материалах клуба)" }
+      {
+        "name": "skill-creator",
+        "repo": "anthropics/skills",
+        "what": "помогает написать собственный скил, проверить его и улучшить описание, чтобы он срабатывал"
+      },
+      {
+        "name": "writing-skills",
+        "repo": "obra/superpowers",
+        "what": "как создавать и проверять скилы перед использованием"
+      },
+      {
+        "name": "write-check",
+        "repo": "club",
+        "what": "учит агента писать программы-проверки по правилам курса (лежит в материалах клуба)"
+      }
     ]
   },
   "2": {
-    "why": "ТЗ превращает идею в задачу, которую можно проверить. Здесь вы обрезаете объём до одного сценария, описываете данные и критерии приёмки, рисуете схему архитектуры. От ТЗ зависят база, агент и экран.",
+    "why": "MCP даёт помощнику руки: открыть сайт, прочитать таблицу, посмотреть репозиторий. Здесь вы подбираете и безопасно подключаете только то, что нужно вашему запросу, и записываете это в план.",
     "skills": [
-      { "name": "karpathy-guidelines", "repo": "multica-ai/andrej-karpathy-skills", "what": "заставляет явно называть допущения, не раздувать задачу и записывать проверяемые критерии успеха: удобно для раздела «Критерии приёмки»" },
-      { "name": "grill-me", "repo": "mattpocock/skills", "what": "интервью по одному вопросу: помощник выпытывает детали плана, пока не исчезнут размытые места" },
-      { "name": "grill-with-docs", "repo": "mattpocock/skills", "what": "то же интервью, но по ходу ведёт глоссарий терминов проекта и записывает решения" },
-      { "name": "to-spec", "repo": "mattpocock/skills", "what": "превращает уже проведённый разговор в спецификацию, без нового интервью" },
-      { "name": "doc-coauthoring", "repo": "anthropics/skills", "what": "пошаговая работа над документом: собрать контекст, доработать текст, проверить глазами читателя" },
-      { "name": "domain-modeling", "repo": "mattpocock/skills", "what": "уточняет термины предметной области и ведёт глоссарий" },
-      { "name": "writing-plans", "repo": "obra/superpowers", "what": "разбивает готовое ТЗ на шаги выполнения" }
+      {
+        "name": "mcp-builder",
+        "repo": "anthropics/skills",
+        "what": "помогает сделать собственный MCP-сервер, если готового нет"
+      },
+      {
+        "name": "research",
+        "repo": "mattpocock/skills",
+        "what": "изучает вопрос по надёжным источникам и записывает выводы в файл: пригодится, когда выбираете сервер"
+      }
     ]
   },
   "3": {
-    "why": "MCP даёт помощнику руки: открыть сайт, прочитать таблицу, посмотреть репозиторий. Здесь вы подбираете и безопасно подключаете только то, что нужно вашему запросу, и записываете это в план.",
+    "why": "ТЗ превращает идею в задачу, которую можно проверить. Здесь вы обрезаете объём до одного сценария, описываете данные и критерии приёмки, рисуете схему архитектуры. От ТЗ зависят база, агент и экран.",
     "skills": [
-      { "name": "mcp-builder", "repo": "anthropics/skills", "what": "помогает сделать собственный MCP-сервер, если готового нет" },
-      { "name": "research", "repo": "mattpocock/skills", "what": "изучает вопрос по надёжным источникам и записывает выводы в файл: пригодится, когда выбираете сервер" }
+      {
+        "name": "karpathy-guidelines",
+        "repo": "multica-ai/andrej-karpathy-skills",
+        "what": "заставляет явно называть допущения, не раздувать задачу и записывать проверяемые критерии успеха: удобно для раздела «Критерии приёмки»"
+      },
+      {
+        "name": "grill-me",
+        "repo": "mattpocock/skills",
+        "what": "интервью по одному вопросу: помощник выпытывает детали плана, пока не исчезнут размытые места"
+      },
+      {
+        "name": "grill-with-docs",
+        "repo": "mattpocock/skills",
+        "what": "то же интервью, но по ходу ведёт глоссарий терминов проекта и записывает решения"
+      },
+      {
+        "name": "to-spec",
+        "repo": "mattpocock/skills",
+        "what": "превращает уже проведённый разговор в спецификацию, без нового интервью"
+      },
+      {
+        "name": "doc-coauthoring",
+        "repo": "anthropics/skills",
+        "what": "пошаговая работа над документом: собрать контекст, доработать текст, проверить глазами читателя"
+      },
+      {
+        "name": "domain-modeling",
+        "repo": "mattpocock/skills",
+        "what": "уточняет термины предметной области и ведёт глоссарий"
+      },
+      {
+        "name": "writing-plans",
+        "repo": "obra/superpowers",
+        "what": "разбивает готовое ТЗ на шаги выполнения"
+      }
     ]
   },
   "4": {
     "why": "База — память проекта: в ней лежит всё, что собирает агент и показывает сайт. От того, как вы опишете объекты и поля, зависит качество агента, экрана и проверок.",
     "skills": [
-      { "name": "supabase-postgres-best-practices", "repo": "supabase/agent-skills", "what": "правила проектирования таблиц, индексов и безопасности для Postgres" },
-      { "name": "supabase", "repo": "supabase/agent-skills", "what": "работа с проектом Supabase: таблицы, миграции, безопасность" },
-      { "name": "domain-modeling", "repo": "mattpocock/skills", "what": "помогает договориться о названиях объектов и полей до создания таблиц" }
+      {
+        "name": "supabase-postgres-best-practices",
+        "repo": "supabase/agent-skills",
+        "what": "правила проектирования таблиц, индексов и безопасности для Postgres"
+      },
+      {
+        "name": "supabase",
+        "repo": "supabase/agent-skills",
+        "what": "работа с проектом Supabase: таблицы, миграции, безопасность"
+      },
+      {
+        "name": "domain-modeling",
+        "repo": "mattpocock/skills",
+        "what": "помогает договориться о названиях объектов и полей до создания таблиц"
+      }
     ]
   },
   "5": {
     "why": "Статичный агент сам по расписанию собирает, проверяет и записывает данные. Здесь вы строите его так, чтобы он не дублировал записи, не ломал базу и оставлял журнал запусков.",
     "skills": [
-      { "name": "supabase", "repo": "supabase/agent-skills", "what": "запись данных и миграции в Supabase" },
-      { "name": "mcp-builder", "repo": "anthropics/skills", "what": "если делаете свой MCP к базе для агента" },
-      { "name": "diagnosing-bugs", "repo": "mattpocock/skills", "what": "порядок поиска причины, когда агент ошибается или падает" },
-      { "name": "verification-before-completion", "repo": "obra/superpowers", "what": "не говорить «готово», пока результат не проверен командой" },
-      { "name": "claude-api", "repo": "anthropics/skills", "what": "справочник по API Claude (модели, параметры, инструменты): нужен, если агент работает через Claude" }
+      {
+        "name": "supabase",
+        "repo": "supabase/agent-skills",
+        "what": "запись данных и миграции в Supabase"
+      },
+      {
+        "name": "mcp-builder",
+        "repo": "anthropics/skills",
+        "what": "если делаете свой MCP к базе для агента"
+      },
+      {
+        "name": "diagnosing-bugs",
+        "repo": "mattpocock/skills",
+        "what": "порядок поиска причины, когда агент ошибается или падает"
+      },
+      {
+        "name": "verification-before-completion",
+        "repo": "obra/superpowers",
+        "what": "не говорить «готово», пока результат не проверен командой"
+      },
+      {
+        "name": "claude-api",
+        "repo": "anthropics/skills",
+        "what": "справочник по API Claude (модели, параметры, инструменты): нужен, если агент работает через Claude"
+      }
     ]
   },
   "6": {
     "why": "Динамичный агент сам выбирает действия, поэтому ему нужны границы: инструменты, права, лимиты и подтверждение человеком. Здесь вы задаёте эти границы и режим работы без остановки.",
     "skills": [
-      { "name": "karpathy-guidelines", "repo": "multica-ai/andrej-karpathy-skills", "what": "рамки поведения агента: не делать лишнего, называть допущения" },
-      { "name": "mcp-builder", "repo": "anthropics/skills", "what": "свой MCP как набор инструментов агента" },
-      { "name": "verification-before-completion", "repo": "obra/superpowers", "what": "проверка результата до отчёта о выполнении" },
-      { "name": "claude-api", "repo": "anthropics/skills", "what": "справочник по инструментам и агентам в API Claude, если агент работает через него" }
+      {
+        "name": "karpathy-guidelines",
+        "repo": "multica-ai/andrej-karpathy-skills",
+        "what": "рамки поведения агента: не делать лишнего, называть допущения"
+      },
+      {
+        "name": "mcp-builder",
+        "repo": "anthropics/skills",
+        "what": "свой MCP как набор инструментов агента"
+      },
+      {
+        "name": "verification-before-completion",
+        "repo": "obra/superpowers",
+        "what": "проверка результата до отчёта о выполнении"
+      },
+      {
+        "name": "claude-api",
+        "repo": "anthropics/skills",
+        "what": "справочник по инструментам и агентам в API Claude, если агент работает через него"
+      }
     ]
   },
   "7": {
     "why": "Экран превращает записи базы в понятную картину: список, карточка, график. Здесь вы собираете референсы и делаете интерфейс, в котором данные читаются с первого взгляда.",
     "skills": [
-      { "name": "frontend-design", "repo": "anthropics/skills", "what": "помогает выбрать визуальное направление и шрифты, чтобы интерфейс не выглядел шаблонно" },
-      { "name": "web-design-guidelines", "repo": "vercel-labs/agent-skills", "what": "проверяет интерфейс по рекомендациям: доступность, удобство" },
-      { "name": "react-best-practices", "repo": "vercel-labs/agent-skills", "what": "правила производительности для React и Next.js" },
-      { "name": "prototype", "repo": "mattpocock/skills", "what": "быстрый черновой прототип, чтобы проверить, как должен выглядеть экран" }
+      {
+        "name": "frontend-design",
+        "repo": "anthropics/skills",
+        "what": "помогает выбрать визуальное направление и шрифты, чтобы интерфейс не выглядел шаблонно"
+      },
+      {
+        "name": "web-design-guidelines",
+        "repo": "vercel-labs/agent-skills",
+        "what": "проверяет интерфейс по рекомендациям: доступность, удобство"
+      },
+      {
+        "name": "react-best-practices",
+        "repo": "vercel-labs/agent-skills",
+        "what": "правила производительности для React и Next.js"
+      },
+      {
+        "name": "prototype",
+        "repo": "mattpocock/skills",
+        "what": "быстрый черновой прототип, чтобы проверить, как должен выглядеть экран"
+      }
     ]
   },
   "8": {
     "why": "Прежде чем доделывать экран, полезно посмотреть, как это решают другие, и взять лучшее. Здесь вы заполняете матрицу конкурентов и делаете удобную версию для телефона.",
     "skills": [
-      { "name": "webapp-testing", "repo": "anthropics/skills", "what": "открывает сайт в браузере, делает скриншоты, проверяет вид на телефоне" },
-      { "name": "web-design-guidelines", "repo": "vercel-labs/agent-skills", "what": "проверка интерфейса по рекомендациям, в том числе мобильного" },
-      { "name": "research", "repo": "mattpocock/skills", "what": "собирает сведения о конкурентах из надёжных источников в файл" },
-      { "name": "competitors", "repo": "coreyhaines31/marketingskills", "what": "страницы-сравнения и честные формулировки о конкурентах" }
+      {
+        "name": "webapp-testing",
+        "repo": "anthropics/skills",
+        "what": "открывает сайт в браузере, делает скриншоты, проверяет вид на телефоне"
+      },
+      {
+        "name": "web-design-guidelines",
+        "repo": "vercel-labs/agent-skills",
+        "what": "проверка интерфейса по рекомендациям, в том числе мобильного"
+      },
+      {
+        "name": "research",
+        "repo": "mattpocock/skills",
+        "what": "собирает сведения о конкурентах из надёжных источников в файл"
+      },
+      {
+        "name": "competitors",
+        "repo": "coreyhaines31/marketingskills",
+        "what": "страницы-сравнения и честные формулировки о конкурентах"
+      }
     ]
   },
   "9": {
     "why": "Агент ошибается, поэтому результату нельзя верить без проверки. Здесь вы пишете программы-проверки для данных, агента и экрана и собираете запуск всех проверок одной командой.",
     "skills": [
-      { "name": "write-check", "repo": "club", "what": "пишет программы-проверки по правилам курса (материалы клуба)" },
-      { "name": "test-driven-development", "repo": "obra/superpowers", "what": "сначала тест, потом код" },
-      { "name": "webapp-testing", "repo": "anthropics/skills", "what": "проверка сайта в браузере с помощью Playwright" },
-      { "name": "systematic-debugging", "repo": "obra/superpowers", "what": "порядок поиска причины, когда проверка не проходит" },
-      { "name": "verification-before-completion", "repo": "obra/superpowers", "what": "не заявлять «готово» без запуска проверок" }
+      {
+        "name": "write-check",
+        "repo": "club",
+        "what": "пишет программы-проверки по правилам курса (материалы клуба)"
+      },
+      {
+        "name": "test-driven-development",
+        "repo": "obra/superpowers",
+        "what": "сначала тест, потом код"
+      },
+      {
+        "name": "webapp-testing",
+        "repo": "anthropics/skills",
+        "what": "проверка сайта в браузере с помощью Playwright"
+      },
+      {
+        "name": "systematic-debugging",
+        "repo": "obra/superpowers",
+        "what": "порядок поиска причины, когда проверка не проходит"
+      },
+      {
+        "name": "verification-before-completion",
+        "repo": "obra/superpowers",
+        "what": "не заявлять «готово» без запуска проверок"
+      }
     ]
   },
   "10": {
     "why": "До выхода в интернет нужно закрыть то, что нельзя исправить потом: утечки ключей, лишние права агента, открытые данные. Здесь вы проходите чек-лист безопасности и тестируете защиту.",
     "skills": [
-      { "name": "write-check", "repo": "club", "what": "пишет программы-проверки на секреты, роли и права (материалы клуба)" },
-      { "name": "supabase-postgres-best-practices", "repo": "supabase/agent-skills", "what": "права доступа к строкам и безопасность таблиц" },
-      { "name": "code-review", "repo": "mattpocock/skills", "what": "проверка изменений на соответствие стандартам и спецификации" },
-      { "name": "verification-before-completion", "repo": "obra/superpowers", "what": "проверка командами перед тем, как считать риск закрытым" }
+      {
+        "name": "write-check",
+        "repo": "club",
+        "what": "пишет программы-проверки на секреты, роли и права (материалы клуба)"
+      },
+      {
+        "name": "supabase-postgres-best-practices",
+        "repo": "supabase/agent-skills",
+        "what": "права доступа к строкам и безопасность таблиц"
+      },
+      {
+        "name": "code-review",
+        "repo": "mattpocock/skills",
+        "what": "проверка изменений на соответствие стандартам и спецификации"
+      },
+      {
+        "name": "verification-before-completion",
+        "repo": "obra/superpowers",
+        "what": "проверка командами перед тем, как считать риск закрытым"
+      }
     ]
   },
   "11": {
     "why": "Пока проект живёт только на вашем компьютере, он исчезнет вместе с ним и не работает без вас. Здесь вы подключаете Git, выбираете сервер и настраиваете автоматическую выкладку.",
     "skills": [
-      { "name": "finishing-a-development-branch", "repo": "obra/superpowers", "what": "как закончить работу над веткой и безопасно слить её" },
-      { "name": "setup-pre-commit", "repo": "mattpocock/skills", "what": "проверки перед каждым коммитом (форматирование, типы, тесты)" },
-      { "name": "code-review", "repo": "mattpocock/skills", "what": "проверка изменений перед слиянием" },
-      { "name": "using-git-worktrees", "repo": "obra/superpowers", "what": "отдельные рабочие копии для параллельной работы" }
+      {
+        "name": "finishing-a-development-branch",
+        "repo": "obra/superpowers",
+        "what": "как закончить работу над веткой и безопасно слить её"
+      },
+      {
+        "name": "setup-pre-commit",
+        "repo": "mattpocock/skills",
+        "what": "проверки перед каждым коммитом (форматирование, типы, тесты)"
+      },
+      {
+        "name": "code-review",
+        "repo": "mattpocock/skills",
+        "what": "проверка изменений перед слиянием"
+      },
+      {
+        "name": "using-git-worktrees",
+        "repo": "obra/superpowers",
+        "what": "отдельные рабочие копии для параллельной работы"
+      }
     ]
   },
   "12": {
     "why": "Домен и HTTPS превращают проект в ссылку, которую можно показать людям. Здесь вы выкладываете проект на свой домен, разделяете тестовое и рабочее окружения и проверяете откат.",
     "skills": [
-      { "name": "deploy-to-vercel", "repo": "vercel-labs/agent-skills", "what": "выкладка сайта на Vercel и ссылка на результат" },
-      { "name": "vercel-cli-with-tokens", "repo": "vercel-labs/agent-skills", "what": "работа с Vercel CLI по токену, переменные окружения" },
-      { "name": "vercel-optimize", "repo": "vercel-labs/agent-skills", "what": "стоимость и скорость уже выложенных проектов" }
+      {
+        "name": "deploy-to-vercel",
+        "repo": "vercel-labs/agent-skills",
+        "what": "выкладка сайта на Vercel и ссылка на результат"
+      },
+      {
+        "name": "vercel-cli-with-tokens",
+        "repo": "vercel-labs/agent-skills",
+        "what": "работа с Vercel CLI по токену, переменные окружения"
+      },
+      {
+        "name": "vercel-optimize",
+        "repo": "vercel-labs/agent-skills",
+        "what": "стоимость и скорость уже выложенных проектов"
+      }
     ]
   },
   "13": {
     "why": "Выложить сайт мало: его должны находить люди в поиске и цитировать нейросети. Здесь вы настраиваете технический минимум, метаданные, разметку и измеряете, упоминают ли вас в ответах нейросетей.",
     "skills": [
-      { "name": "ai-seo", "repo": "coreyhaines31/marketingskills", "what": "как попасть в ответы ChatGPT, Perplexity, AI Overviews: GEO, формат страниц, `llms.txt`" },
-      { "name": "seo-audit", "repo": "coreyhaines31/marketingskills", "what": "аудит технического SEO: индексация, заголовки, canonical, скорость" },
-      { "name": "schema", "repo": "coreyhaines31/marketingskills", "what": "разметка JSON-LD: какой тип подходит странице и как проверить" },
-      { "name": "site-architecture", "repo": "coreyhaines31/marketingskills", "what": "структура сайта: какие нужны страницы, адреса, внутренние ссылки" },
-      { "name": "content-strategy", "repo": "coreyhaines31/marketingskills", "what": "план тем и страниц под вопросы клиентов" },
-      { "name": "geo-crawlers", "repo": "zubair-trabzada/geo-seo-claude", "what": "проверка, каких роботов нейросетей пускает ваш `robots.txt` (набор сообщества, читайте код перед установкой)" },
-      { "name": "geo-citability", "repo": "zubair-trabzada/geo-seo-claude", "what": "оценка, насколько страницу легко процитировать нейросети, с советами по переписыванию (набор сообщества)" }
+      {
+        "name": "ai-seo",
+        "repo": "coreyhaines31/marketingskills",
+        "what": "как попасть в ответы ChatGPT, Perplexity, AI Overviews: GEO, формат страниц, `llms.txt`"
+      },
+      {
+        "name": "seo-audit",
+        "repo": "coreyhaines31/marketingskills",
+        "what": "аудит технического SEO: индексация, заголовки, canonical, скорость"
+      },
+      {
+        "name": "schema",
+        "repo": "coreyhaines31/marketingskills",
+        "what": "разметка JSON-LD: какой тип подходит странице и как проверить"
+      },
+      {
+        "name": "site-architecture",
+        "repo": "coreyhaines31/marketingskills",
+        "what": "структура сайта: какие нужны страницы, адреса, внутренние ссылки"
+      },
+      {
+        "name": "content-strategy",
+        "repo": "coreyhaines31/marketingskills",
+        "what": "план тем и страниц под вопросы клиентов"
+      },
+      {
+        "name": "geo-crawlers",
+        "repo": "zubair-trabzada/geo-seo-claude",
+        "what": "проверка, каких роботов нейросетей пускает ваш `robots.txt` (набор сообщества, читайте код перед установкой)"
+      },
+      {
+        "name": "geo-citability",
+        "repo": "zubair-trabzada/geo-seo-claude",
+        "what": "оценка, насколько страницу легко процитировать нейросети, с советами по переписыванию (набор сообщества)"
+      }
     ]
   }
 }

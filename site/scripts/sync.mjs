@@ -352,6 +352,13 @@ const practiceResult = (n) => {
 }
 const skillCmd = (sk) => (sk.repo === 'club' ? 'из материалов клуба: `templates/skills/write-check/`, [шаг 5 модуля 1](/steps/m1/s5)' : `\`npx skills add ${sk.repo} --skill ${sk.name}\``)
 const skillSrc = (sk) => (sk.repo === 'club' ? 'клуб' : `[${sk.repo}](https://github.com/${sk.repo})`)
+// ссылки на папки скилов в репозиториях (site/skills-index.json: репозиторий -> имя скила -> путь)
+const skillsIndex = fs.existsSync(path.join(siteDir, 'skills-index.json')) ? JSON.parse(fs.readFileSync(path.join(siteDir, 'skills-index.json'), 'utf8')) : {}
+const skillName = (sk) => {
+  const rel = skillsIndex[sk.repo]?.[sk.name]
+  if (sk.repo === 'club') return `[\`${sk.name}\`](https://github.com/anastasiakomarova781-sketch/club_course/tree/main/templates/skills/${sk.name})`
+  return rel ? `[\`${sk.name}\`](https://github.com/${sk.repo}/tree/main/${rel})` : `\`${sk.name}\``
+}
 function modIntro(n) {
   const info = moduleInfo[n]
   if (!info) return []
@@ -375,7 +382,7 @@ function modSkills(n) {
     '',
     '| Скил | Что делает | Откуда | Как поставить |',
     '|---|---|---|---|',
-    ...info.skills.map((sk) => `| \`${sk.name}\` | ${sk.what} | ${skillSrc(sk)} | ${skillCmd(sk)} |`),
+    ...info.skills.map((sk) => `| ${skillName(sk)} | ${sk.what} | ${skillSrc(sk)} | ${skillCmd(sk)} |`),
     '',
   ]
 }

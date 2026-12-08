@@ -196,15 +196,15 @@ npx skills init my-skill
 | Модуль | Скил или правило | MCP |
 |---|---|---|
 | 0. Grok Build | правила `AGENTS.md` | — |
-| 1. Скилы | `write-check`, документы (`pdf`, `docx`, `xlsx`, `pptx`), свои скилы под запрос | — |
-| 2. MCP | — | Playwright и набор под ваш запрос |
-| 3. ТЗ | свой скил «разбор ТЗ» (по желанию) | — |
-| 4. База | `supabase-postgres-best-practices` | Supabase (чтение) |
-| 5. Статичный агент | `supabase`, `mcp-builder` | MCP источника данных, свой MCP к базе |
-| 6. Динамичный агент | `mcp-builder` (если делаете свой MCP для агента) | свой MCP как набор инструментов агента |
-| 7. Интерфейс | `web-design-guidelines`, правила по Next.js, Tailwind | Playwright |
+| 1. Скилы | [`write-check`](https://github.com/anastasiakomarova781-sketch/club_course/tree/main/templates/skills/write-check), документы ([`pdf`](https://github.com/anthropics/skills/tree/main/skills/pdf), [`docx`](https://github.com/anthropics/skills/tree/main/skills/docx), [`xlsx`](https://github.com/anthropics/skills/tree/main/skills/xlsx), [`pptx`](https://github.com/anthropics/skills/tree/main/skills/pptx)), свои скилы под запрос (в каждом шаге указан похожий готовый скил как образец) | — |
+| 2. MCP | [`mcp-builder`](https://github.com/anthropics/skills/tree/main/skills/mcp-builder) (если делаете свой MCP), [`research`](https://github.com/mattpocock/skills/tree/main/skills/engineering/research) | Playwright и набор под ваш запрос |
+| 3. ТЗ | [`grill-me`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me), [`to-spec`](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-spec), свой скил «разбор ТЗ» (по желанию) | — |
+| 4. База | [`supabase-postgres-best-practices`](https://github.com/supabase/agent-skills/tree/main/skills/supabase-postgres-best-practices) | Supabase (чтение) |
+| 5. Статичный агент | [`supabase`](https://github.com/supabase/agent-skills/tree/main/skills/supabase), [`mcp-builder`](https://github.com/anthropics/skills/tree/main/skills/mcp-builder) | MCP источника данных, свой MCP к базе |
+| 6. Динамичный агент | [`mcp-builder`](https://github.com/anthropics/skills/tree/main/skills/mcp-builder) (если делаете свой MCP для агента) | свой MCP как набор инструментов агента |
+| 7. Интерфейс | [`web-design-guidelines`](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines), правила по Next.js, Tailwind | Playwright |
 | 8. Мобильная версия | правила по адаптиву | Playwright |
-| 9. Тесты | `write-check`, `webapp-testing` | Playwright |
+| 9. Тесты | [`write-check`](https://github.com/anastasiakomarova781-sketch/club_course/tree/main/templates/skills/write-check), [`webapp-testing`](https://github.com/anthropics/skills/tree/main/skills/webapp-testing) | Playwright |
 | 10. Безопасность | правила по безопасности из коллекций | — |
 | 11. Сервер и Git | — | GitHub MCP |
-| 12. Домен и деплой | скилы Vercel | Vercel MCP |
+| 12. Домен и деплой | [`deploy-to-vercel`](https://github.com/vercel-labs/agent-skills/tree/main/skills/deploy-to-vercel), [`vercel-cli-with-tokens`](https://github.com/vercel-labs/agent-skills/tree/main/skills/vercel-cli-with-tokens) | Vercel MCP |
