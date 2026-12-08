@@ -11,6 +11,8 @@ const generated = existsSync(genPath)
 
 export default defineConfig({
   lang: 'ru-RU',
+  // для GitHub Pages адрес сайта: https://логин.github.io/имя-репозитория/ (BASE_PATH задаёт workflow)
+  base: process.env.BASE_PATH || '/',
   title: 'Vibe Club',
   description: 'Живая база данных, которую наполняют ИИ-агенты: пошаговая программа',
   cleanUrls: true,
