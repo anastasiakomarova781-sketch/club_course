@@ -259,15 +259,15 @@ goal: Выбрать тип базы, спроектировать карточ�
 
 **Промпт:**
 ```text
-Скопируй templates/data-schema-template.md в папку моего проекта под именем data-schema.md. Если файл уже есть, не перезаписывай его, а скажи мне. Больше ничего не меняй. Готово, когда файл data-schema.md создан.
+Скачай файл https://raw.githubusercontent.com/anastasiakomarova781-sketch/club_course/main/templates/data-schema-template.md и сохрани его в папку моего проекта под именем data-schema.md. Покажи команду перед выполнением. Если файл уже есть, не перезаписывай его, а скажи мне. Больше ничего не меняй. Готово, когда файл data-schema.md создан.
 ```
 
 ::: code-group
 ```bash [macOS / Linux]
-cp ../../templates/data-schema-template.md ./data-schema.md
+curl -L -o data-schema.md https://raw.githubusercontent.com/anastasiakomarova781-sketch/club_course/main/templates/data-schema-template.md
 ```
 ```powershell [Windows (PowerShell)]
-copy ..\..\templates\data-schema-template.md .\data-schema.md
+Invoke-WebRequest https://raw.githubusercontent.com/anastasiakomarova781-sketch/club_course/main/templates/data-schema-template.md -OutFile data-schema.md
 ```
 :::
 

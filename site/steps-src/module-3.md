@@ -10,15 +10,15 @@ goal: Превратить идею в понятное ТЗ с урезанны
 
 **Промпт:**
 ```text
-Скопируй файл templates/tz-template.md в папку моего проекта под именем tz.md. Если такой файл уже есть, не перезаписывай его и скажи мне. Больше ничего не меняй. Готово, когда в проекте есть tz.md с десятью разделами.
+Скачай файл https://raw.githubusercontent.com/anastasiakomarova781-sketch/club_course/main/templates/tz-template.md и сохрани его в папку моего проекта под именем tz.md. Покажи команду перед выполнением. Если такой файл уже есть, не перезаписывай его и скажи мне. Больше ничего не меняй. Готово, когда в проекте есть tz.md с десятью разделами.
 ```
 
 ::: code-group
 ```bash [macOS / Linux]
-cp ../../templates/tz-template.md ./tz.md
+curl -L -o tz.md https://raw.githubusercontent.com/anastasiakomarova781-sketch/club_course/main/templates/tz-template.md
 ```
 ```powershell [Windows (PowerShell)]
-copy ..\..\templates\tz-template.md .\tz.md
+Invoke-WebRequest https://raw.githubusercontent.com/anastasiakomarova781-sketch/club_course/main/templates/tz-template.md -OutFile tz.md
 ```
 :::
 
@@ -164,7 +164,7 @@ flowchart LR
 
 **Промпт (check_tz):**
 ```text
-Напиши на Python скрипт checks/check_tz.py. Он читает tz.md и проверяет: 1) есть заголовки всех 10 разделов из templates/tz-template.md; 2) раздел «Что не входит в задачу» содержит хотя бы один пункт; 3) в разделе Must не больше 5 пунктов; 4) в критериях приёмки есть чекбоксы. Выводит OK или список проблем, при проблемах код выхода 1. Файлы не меняет.
+Напиши на Python скрипт checks/check_tz.py. Он читает tz.md и проверяет: 1) есть заголовки всех 10 разделов из шаблона ТЗ (`tz-template.md`); 2) раздел «Что не входит в задачу» содержит хотя бы один пункт; 3) в разделе Must не больше 5 пунктов; 4) в критериях приёмки есть чекбоксы. Выводит OK или список проблем, при проблемах код выхода 1. Файлы не меняет.
 ```
 
 **Промпт (check_vague_words):**

@@ -198,7 +198,7 @@ npx skills remove supabase
 
 ### Материалы клуба
 
-`write-check`: пишет программы-проверки по правилам курса (лежит в `templates/skills/write-check/`).
+`write-check`: пишет программы-проверки по правилам курса (лежит в репозитории клуба на GitHub, папка `templates/skills/write-check`).
 
 ### Где искать ещё
 
@@ -208,22 +208,22 @@ npx skills remove supabase
 
 ## Шаг 5. Установить первый скил: `write-check`
 
-В материалах клуба лежит готовый скил `write-check`: он учит агента писать **программы-проверки по правилам курса** (только чтение, понятное `OK`, код выхода, тестовая база). Установим его в проект.
+В репозитории клуба на GitHub лежит готовый скил `write-check`: он учит агента писать **программы-проверки по правилам курса** (только чтение, понятное `OK`, код выхода, тестовая база). Установим его в проект.
 
 **Промпт:**
 ```text
-Скопируй templates/skills/write-check/SKILL.md в папку .cursor/skills/write-check/SKILL.md моего проекта. Если такая папка уже есть, не перезаписывай и скажи мне. Затем прочитай скил и объясни в трёх предложениях, что он делает. Больше ничего не меняй.
+Скачай файл https://raw.githubusercontent.com/anastasiakomarova781-sketch/club_course/main/templates/skills/write-check/SKILL.md и сохрани его в папку .cursor/skills/write-check/SKILL.md моего проекта. Покажи команду перед выполнением. Если такая папка уже есть, не перезаписывай и скажи мне. Затем прочитай скил и объясни в трёх предложениях, что он делает. Больше ничего не меняй.
 ```
 
 ::::: details Вручную
 ::: code-group
 ```bash [macOS / Linux]
 mkdir -p .cursor/skills/write-check
-cp ../../templates/skills/write-check/SKILL.md .cursor/skills/write-check/SKILL.md
+curl -L -o .cursor/skills/write-check/SKILL.md https://raw.githubusercontent.com/anastasiakomarova781-sketch/club_course/main/templates/skills/write-check/SKILL.md
 ```
 ```powershell [Windows (PowerShell)]
 mkdir .cursor\skills\write-check
-copy ..\..\templates\skills\write-check\SKILL.md .cursor\skills\write-check\SKILL.md
+Invoke-WebRequest https://raw.githubusercontent.com/anastasiakomarova781-sketch/club_course/main/templates/skills/write-check/SKILL.md -OutFile .cursor\skills\write-check\SKILL.md
 ```
 :::
 :::::

@@ -24,15 +24,15 @@ goal: Построить статичного агента: программу-�
 Начните с **одного** агента из своей строки: остальные добавите по тому же образцу.
 
 ::: warning Не путайте два «агента»
-В этом модуле встречаются два разных понятия. **Помощник в Grok Build** помогает вам писать код и может подключать MCP-серверы ([модуль 2 (MCP)](/steps/m2/), шаги 2 и 3 этого модуля). **Агент-сборщик** — программа вашего проекта: она работает сама, обращается к модели по API (шаг 6) и пишет в базу напрямую. Схема в [модуле 0, шаг 8](/steps/m0/s8).
+В этом модуле встречаются два разных понятия. **Помощник в Grok Build** помогает вам писать код и может подключать MCP-серверы ([модуль 2 (MCP)](/steps/m2/), шаги 2 и 3 этого модуля). **Агент-сборщик** — программа вашего проекта: она работает сама, обращается к модели по API (шаг 6) и пишет в базу напрямую. Схема в [модуле 0, шаг 7](/steps/m0/s7).
 :::
 
 ::: code-group
 ```bash [macOS / Linux]
-cp ../../templates/agent-spec-template.md ./agent-spec.md
+curl -L -o agent-spec.md https://raw.githubusercontent.com/anastasiakomarova781-sketch/club_course/main/templates/agent-spec-template.md
 ```
 ```powershell [Windows (PowerShell)]
-copy ..\..\templates\agent-spec-template.md .\agent-spec.md
+Invoke-WebRequest https://raw.githubusercontent.com/anastasiakomarova781-sketch/club_course/main/templates/agent-spec-template.md -OutFile agent-spec.md
 ```
 :::
 
